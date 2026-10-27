@@ -103,7 +103,20 @@ const EbookDetailPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {ebook.bookImage && (
           <div className="bg-white rounded-lg shadow p-4 flex items-center justify-center">
-            <img src={ebook.bookImage} alt={ebook.name} className="max-h-96 object-contain" />
+            {ebook.bookImage.toLowerCase().endsWith('.pdf') ? (
+              <object
+                data={ebook.bookImage}
+                type="application/pdf"
+                className="w-full h-96"
+                aria-label={ebook.name}
+              >
+                <a href={ebook.bookImage} target="_blank" rel="noopener noreferrer">
+                  Otvoriť titulku (PDF)
+                </a>
+              </object>
+            ) : (
+              <img src={ebook.bookImage} alt={ebook.name} className="max-h-96 object-contain" />
+            )}
           </div>
         )}
         {ebook.qrCode && (

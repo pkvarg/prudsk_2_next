@@ -18,9 +18,7 @@ const Message = ({ variant = 'info', children }) => {
     danger: 'bg-red-100 border border-red-400 text-red-700',
     success: 'bg-green-100 border border-green-400 text-green-700',
   }
-  return (
-    <div className={`px-4 py-3 rounded mb-4 ${variantClasses[variant] || ''}`}>{children}</div>
-  )
+  return <div className={`px-4 py-3 rounded mb-4 ${variantClasses[variant] || ''}`}>{children}</div>
 }
 
 const formatDateTime = (value) => {
@@ -276,16 +274,28 @@ const EbookEditPage = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Obrázok titulky knihy
               </label>
-              {ebook?.bookImage && (
-                <img
-                  src={ebook.bookImage}
-                  alt="Cover"
-                  className="h-40 object-contain mb-2 border rounded"
-                />
-              )}
+              {ebook?.bookImage &&
+                (ebook.bookImage.toLowerCase().endsWith('.pdf') ? (
+                  <object
+                    data={ebook.bookImage}
+                    type="application/pdf"
+                    className="w-full h-40 mb-2 border rounded"
+                    aria-label="Cover PDF"
+                  >
+                    <a href={ebook.bookImage} target="_blank" rel="noopener noreferrer">
+                      Otvoriť titulku (PDF)
+                    </a>
+                  </object>
+                ) : (
+                  <img
+                    src={ebook.bookImage}
+                    alt="Cover"
+                    className="h-40 object-contain mb-2 border rounded"
+                  />
+                ))}
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,application/pdf"
                 onChange={(e) => setCoverFile(e.target.files?.[0] || null)}
                 className="w-full p-2 border border-gray-300 rounded"
               />
