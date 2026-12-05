@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/db/db'
 import { auth } from '@/lib/auth'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 export async function POST(request) {
   try {
@@ -61,9 +62,7 @@ export async function POST(request) {
         // Make the API request
         const response = await fetch(apiUrl, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: honoHeaders(),
           body: JSON.stringify(userData),
         })
 

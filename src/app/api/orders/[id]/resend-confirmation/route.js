@@ -7,6 +7,7 @@
 import { NextResponse } from 'next/server'
 import isAdmin from '@/lib/isAdmin'
 import prisma from '@/db/db'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 export async function PUT(request, { params }) {
   // Parse the request body to get the data
@@ -40,6 +41,7 @@ export async function PUT(request, { params }) {
 
     const response = await fetch(apiUrl, {
       method: 'POST',
+      headers: honoHeaders(),
       body: JSON.stringify(order),
     })
 

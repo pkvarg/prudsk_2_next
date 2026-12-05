@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { headers } from 'next/headers'
 import isAdmin from '@/lib/isAdmin'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 async function createRegisterToken(email, url) {
   const token = crypto.randomBytes(32).toString('hex')
@@ -84,9 +85,7 @@ export async function POST(request) {
         // Make the API request
         const response = await fetch(apiUrl, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: honoHeaders(),
           body: JSON.stringify(userData),
         })
 

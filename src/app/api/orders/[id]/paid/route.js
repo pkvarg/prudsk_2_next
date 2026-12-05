@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import isAdmin from '@/lib/isAdmin'
 import prisma from '@/db/db'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 // @desc Update order to Paid No Card (from Admin menu)
 // @desc PUT /api/orders/:id/paid
@@ -40,6 +41,7 @@ export async function PUT(request, { params }) {
 
     const response = await fetch(apiUrl, {
       method: 'POST',
+      headers: honoHeaders(),
       body: JSON.stringify(updatedOrder),
     })
 

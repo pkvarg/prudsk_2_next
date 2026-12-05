@@ -7,6 +7,7 @@
 import { NextResponse } from 'next/server'
 import { checkIPBan } from '@/lib/checkIPBan'
 import prisma from '@/db/db'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 export async function POST(request) {
   try {
@@ -75,9 +76,7 @@ export async function POST(request) {
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: honoHeaders(),
         body: JSON.stringify({
           name: withdrawal.name,
           email: withdrawal.email,

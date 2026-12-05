@@ -6,6 +6,7 @@ import { join } from 'path'
 
 import isAdmin from '@/lib/isAdmin'
 import { getOrderNumber } from '@/utils/orderHelpers'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 // @desc Create new Order
 // @desc POST /api/orders
@@ -88,6 +89,7 @@ export async function POST(request) {
 
           const response = await fetch(apiUrl, {
             method: 'POST',
+            headers: honoHeaders(),
             body: JSON.stringify(productToAdminNotif),
           })
 
@@ -216,6 +218,7 @@ export async function POST(request) {
 
     const response = await fetch(apiUrl, {
       method: 'POST',
+      headers: honoHeaders(),
       body: JSON.stringify(createdOrder),
     })
 

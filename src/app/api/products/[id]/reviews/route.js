@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/db/db'
 import isAdmin from '@/lib/isAdmin'
+import { honoHeaders } from '@/lib/honoHeaders'
 
 // @desc    Get review
 // @route   GET /api/products/:id/reviews
@@ -126,6 +127,7 @@ export async function POST(request, { params }) {
 
     const response = await fetch(apiUrl, {
       method: 'POST',
+      headers: honoHeaders(),
       body: JSON.stringify(newReview),
     })
 
