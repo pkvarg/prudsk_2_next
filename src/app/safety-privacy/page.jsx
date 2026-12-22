@@ -76,7 +76,7 @@ const sections = [
       ],
       'Meranie návštevnosti (len s vaším súhlasom): Umami – nástroj na meranie návštevnosti na serveri v Nemecku (Contabo GmbH), ktorý prevádzkuje Pictusweb s.r.o. Nepoužíva cookies, neukladá IP adresu a nevytvára profil návštevníka; vidno len súhrnné štatistiky. Spustí sa až po kliknutí na „Súhlasím“. Ak meranie odmietnete, prehliadač si to zapamätá (umami.disabled).',
       'Písma sú súčasťou webu a nenačítavajú sa od Google. Nepoužívame Google Analytics, reklamné ani sledovacie cookies.',
-      'Súhlas môžete kedykoľvek zmeniť alebo odvolať odkazom „Nastavenia cookies“ v pätičke webu. Pravidlá pre cookies vychádzajú z § 109 ods. 8 zákona č. 452/2021 Z. z. o elektronických komunikáciách.',
+      'Súhlas môžete kedykoľvek zmeniť alebo odvolať odkazom „Nastavenia cookies“ v pätičke webu. Pravidlá pre cookies vychádzajú z § 15 ods. 1 zákona č. 339/2026 Z. z. o ochrane osobných údajov.',
     ],
   },
   {
@@ -120,7 +120,7 @@ const sections = [
     id: 'zmeny',
     title: '13. Zmeny',
     body: [
-      'Tieto zásady aktualizujeme, keď sa zmenia používané služby alebo spôsob spracúvania. Toto znenie je účinné od 9. 10. 2026.',
+      'Tieto zásady aktualizujeme, keď sa zmenia používané služby alebo spôsob spracúvania. Toto znenie je účinné od 1. 1. 2027.',
     ],
   },
 ]
@@ -129,8 +129,8 @@ export default function SafetyPrivacy() {
   return (
     <LegalSections
       title="Bezpečnosť a súkromie"
-      effective="Účinné od 9. 10. 2026"
-      intro="Tu nájdete, aké osobné údaje e-shop prud.sk spracúva, prečo, ako dlho, kto k nim má prístup a aké máte práva podľa nariadenia (EÚ) 2016/679 (GDPR) a zákona č. 18/2018 Z. z. o ochrane osobných údajov."
+      effective="Účinné od 1. 1. 2027"
+      intro="Tu nájdete, aké osobné údaje e-shop prud.sk spracúva, prečo, ako dlho, kto k nim má prístup a aké máte práva podľa nariadenia (EÚ) 2016/679 (GDPR) a zákona č. 339/2026 Z. z. o ochrane osobných údajov."
       sections={sections}
     />
   )
